@@ -55,7 +55,7 @@ module PSC_SDCard #(
     // SPI SCK CLK 
     // ============================================================
     localparam INIT_SCK_DIV =
-            (CLK_FREQ_MHz * 1_000_000) / (2 * 400_000);         // 400kHz
+            (CLK_FREQ_MHz * 1_000_000) / (2 * 340_000);         // < 400kHz以下
 
     localparam FAST_SCK_DIV_TMP =
             `ifdef fast_sck
@@ -789,6 +789,11 @@ module PSC_SDCard #(
                         if ((cmd_rx == 8'hFF) && (spi_rx_data != 8'hFF) && !sd_card_ready) begin      // rx_data = 0xFFからの変化を検出（初回の）
                             sd_card_ready <= 1'b1;
                             rx_cmd_sd_card <= spi_rx_data;
+                            // CMD8 returns R7: four payload bytes follow R1.
+                            // Count the wait from R1 so even a late response
+                            // finishes before the first byte of CMD55.
+                            if (next_state == ST_CMD55_SEND)
+                                cmd_i <= 7'd0;
                         end
                         if (cmd_i == 6'd5) begin
                             cmd_i <= 6'd0;

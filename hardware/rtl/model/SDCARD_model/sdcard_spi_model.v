@@ -108,6 +108,9 @@ module sdcard_spi_model #(
 
     reg [31:0] last_cmd_arg;
     reg [7:0]  last_cmd;
+    // The MMIO test can delay CMD8's R7 by whole SPI bytes.
+    reg [3:0] cmd8_r1_delay_bytes;
+    reg       cmd55_overlapped_r7;
     integer    command_count;
     integer    read_count;
     integer    write_count;
@@ -148,6 +151,8 @@ module sdcard_spi_model #(
 
         last_cmd_arg = 32'h0;
         last_cmd = 8'hFF;
+        cmd8_r1_delay_bytes = 0;
+        cmd55_overlapped_r7 = 1'b0;
         command_count = 0;
         read_count = 0;
         write_count = 0;
@@ -255,6 +260,8 @@ module sdcard_spi_model #(
                                     command_active = 1'b1;
                                     command_byte_count = 3'd1;
                                     cmd0 = rx_byte;
+                                    cmd55_overlapped_r7 = rx_byte == 8'h77 &&
+                                        last_cmd == 8'h48 && resp_rp < resp_wp;
                                 end
                             end else begin
                                 case (command_byte_count)
@@ -287,6 +294,8 @@ module sdcard_spi_model #(
                                         end
 
                                         8'h48: begin // CMD8: SEND_IF_COND
+                                            repeat (cmd8_r1_delay_bytes)
+                                                resp_push(8'hFF);
                                             resp_push(INIT_R1_IDLE);
                                             resp_push(8'h00);
                                             resp_push(8'h00);
@@ -295,8 +304,11 @@ module sdcard_spi_model #(
                                         end
 
                                         8'h77: begin // CMD55: APP_CMD
-                                            app_cmd_seen = 1'b1;
-                                            resp_push(ready ? R1_READY : INIT_R1_IDLE);
+                                            app_cmd_seen = !cmd55_overlapped_r7;
+                                            if (cmd55_overlapped_r7)
+                                                resp_push(8'h05); // idle, illegal command
+                                            else
+                                                resp_push(ready ? R1_READY : INIT_R1_IDLE);
                                         end
 
                                         8'h69: begin // ACMD41: SD_SEND_OP_COND

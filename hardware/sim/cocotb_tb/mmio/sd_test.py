@@ -7,7 +7,8 @@ from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, FallingEdge, ReadOnly, RisingEdge
 
 
-CLK_NS = 10
+CLK_NS = 12.5  # PSC_SDCard's nominal 80 MHz input
+TANG20K_CLK_NS = 12.346  # 81 MHz PLL output, rounded to the simulator's 1 ps
 
 SD_IF_DATA = 0x1000_6000
 SD_IF_SECTOR = 0x1000_6004
@@ -61,8 +62,9 @@ async def reset_dut(dut):
     await ClockCycles(dut.clock, 10)
 
 
-async def setup_dut(dut, monitor_errors=True):
-    cocotb.start_soon(Clock(dut.clock, CLK_NS, unit="ns").start())
+async def setup_dut(dut, monitor_errors=True, clock_ns=CLK_NS):
+    cocotb.start_soon(Clock(dut.clock, clock_ns, unit="ns").start())
+    dut.u_sd_model.cmd8_r1_delay_bytes.value = 0
     if monitor_errors:
         cocotb.start_soon(monitor_no_sd_error(dut))
     await reset_dut(dut)
@@ -312,6 +314,51 @@ async def sd_initialization_protocol_test(dut):
     assert int(dut.u_sd_model.ready.value) == 1
     assert commands_after - commands_before >= 7
     assert int(dut.u_sd_model.acmd41_count.value) == 1
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def sd_init_sck_limit_test(dut):
+    await setup_dut(dut, clock_ns=TANG20K_CLK_NS)
+    periods_ps = []
+
+    async def measure_init_sck():
+        previous = None
+        while True:
+            await RisingEdge(dut.SD_SCK)
+            if int(dut.u_sd.sd_rw_ready.value):
+                return
+            now = int(cocotb.utils.get_sim_time("ps"))
+            if previous is not None:
+                periods_ps.append(now - previous)
+            previous = now
+
+    monitor = cocotb.start_soon(measure_init_sck())
+    await initialize_card(dut)
+    monitor.cancel()
+    assert len(periods_ps) >= 74, "Insufficient initialization SCK edges"
+    # The shortest pin-to-pin period excludes inter-byte pauses.
+    shortest = min(periods_ps)
+    peak_khz = 1e9 / shortest
+    dut._log.info("Maximum initialization SCK: %.3f kHz", peak_khz)
+    assert shortest * 380_000 >= 10**12, f"Init SCK {peak_khz:.3f} kHz exceeds 380 kHz"
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def sd_delayed_cmd8_cmd55_response_test(dut):
+    await setup_dut(dut)
+    # Three idle bytes put the end of R7 beyond the old six-byte wait.
+    dut.u_sd_model.cmd8_r1_delay_bytes.value = 3
+    initialization = cocotb.start_soon(initialize_card(dut))
+    while True:
+        await RisingEdge(dut.u_sd.sd_card_ready)
+        await ReadOnly()
+        if int(dut.u_sd.next_state.value) == 5:  # ST_ACMD41_SEND: CMD55's R1
+            break
+    r1 = int(dut.u_sd.rx_cmd_sd_card.value)
+    assert r1 == 0x01, f"CMD55 after delayed CMD8 R7 returned R1=0x{r1:02X}, expected 0x01"
+    await initialization
+    with Path(os.environ.get("SDCARD_IMAGE", "sdcard/sdcard.img")).open("rb") as disk:
+        assert_sector_equal(await read_sector(dut, 0), list(disk.read(512)), 0)
 
 
 @cocotb.test()
