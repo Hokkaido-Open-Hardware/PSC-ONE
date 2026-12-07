@@ -16,6 +16,15 @@
 - **[PSC-OS Specification (Rev.1.0.0)](./docs/specs/PSC_OS_Specs.pdf)**  
   OS architecture, boot process, system calls, ELF loader, FAT32, MicroPython, and TFLite runtime.
 
+[Ogaki Maker 2026 Exhibit Panels](https://github.com/nharu1977/PSC_RV32I/tree/main/PSC-ONE/docs/Ogaki_Maker2026/README.md)
+
+<p>
+  <a href="./docs/Ogaki_Maker2026/01_PSC-ONE_Robot_front-1.jpg"><img src="./docs/Ogaki_Maker2026/01_PSC-ONE_Robot_front-1.jpg" width="140" alt="PSC-ONE Robot front panel"></a>
+  <a href="./docs/Ogaki_Maker2026/02_PSC-SOC_back-1.jpg"><img src="./docs/Ogaki_Maker2026/02_PSC-SOC_back-1.jpg" width="140" alt="PSC-SoC back panel"></a>
+  <a href="./docs/Ogaki_Maker2026/03_PSC-ONE_TANG138K_front-1.jpg"><img src="./docs/Ogaki_Maker2026/03_PSC-ONE_TANG138K_front-1.jpg" width="140" alt="PSC-ONE TANG138K front panel"></a>
+  <a href="./docs/Ogaki_Maker2026/04_PSC-SOC_138K_back-1.jpg"><img src="./docs/Ogaki_Maker2026/04_PSC-SOC_138K_back-1.jpg" width="140" alt="PSC-SoC 138K back panel"></a>
+</p>
+
 ------------------------------------------------------------------------
 
 An open-source full-stack RISC-V SoC platform for FPGA-based edge computing and AI acceleration.  
