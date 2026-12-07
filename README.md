@@ -10,10 +10,10 @@
 
 ### Technical Specifications (PDF)
 
-- **[PSC-ONE SoC Specification (Rev.0.9)](./docs/specs/PSC-ONE_SpecSheet.pdf)**  
+- **[PSC-ONE SoC Specification (Rev.1.0.0)](./docs/specs/PSC-ONE_SpecSheet.pdf)**  
   CPU, MMU, cache, SDRAM, NPU, peripherals, and SoC architecture.
 
-- **[PSC-OS Specification (Rev.0.9)](./docs/specs/PSC_OS_Specs.pdf)**  
+- **[PSC-OS Specification (Rev.1.0.0)](./docs/specs/PSC_OS_Specs.pdf)**  
   OS architecture, boot process, system calls, ELF loader, FAT32, MicroPython, and TFLite runtime.
 
 ------------------------------------------------------------------------
@@ -810,10 +810,10 @@ FST Viewer is intended to make PSC_RV32 CPU development and verification easier 
 
 ### Future Goals
 
-- [ ] PSC-ONE v1.0 Release
-- [ ] Neural Network Inference on PSC-NPU
+- [x] PSC-ONE v1.0 Release
+- [x] Neural Network Inference on PSC-NPU
 - [ ] Extend the existing speech-recognition demo
-- [ ] Self-Balancing Robot Demo
+- [x] Self-Balancing Robot Demo
 - [ ] Custom ASIC Prototype
 
 ------------------------------------------------------------------------

@@ -6,12 +6,12 @@ module PSC_RV32IS_UART #(
     parameter integer CLK_FREQ_MHz = 100,
     parameter integer BAUDRATE     = 115200,
 
-    // MMIO base (word addressed)
+    // MMIO base (byte addressed)
     parameter integer ADDR_WIDTH            = 32,
     parameter [ADDR_WIDTH-1:0] UART_ADDR_TX = 32'h1000_0000, // BASE+0
-    parameter [ADDR_WIDTH-1:0] UART_ADDR_RX = 32'h1000_0004, // BASE+1
-    parameter [ADDR_WIDTH-1:0] UART_ADDR_ST = 32'h1000_0008, // BASE+2
-    parameter [ADDR_WIDTH-1:0] UART_ADDR_CT = 32'h1000_000C  // BASE+3
+    parameter [ADDR_WIDTH-1:0] UART_ADDR_RX = 32'h1000_0004, // BASE+4
+    parameter [ADDR_WIDTH-1:0] UART_ADDR_ST = 32'h1000_0008, // BASE+8
+    parameter [ADDR_WIDTH-1:0] UART_ADDR_CT = 32'h1000_000C  // BASE+12
 )(
     input  wire                     clock,
     input  wire                     reset_n,

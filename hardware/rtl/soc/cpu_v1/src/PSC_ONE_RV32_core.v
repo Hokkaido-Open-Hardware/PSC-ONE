@@ -1,6 +1,6 @@
 // ===============================================================
 //  NISHIHARU Combined Top (CORE + I-Cache + D-Cache + Shared Bridge)
-//  外部I/F：32bit SDRAM 単発アクセス
+//  外部I/F：32bit AXI SDRAM バーストアクセス
 // ===============================================================
 `timescale 1ns/1ps
 
@@ -69,7 +69,7 @@ module PSC_ONE_RV32_core #(
     // MMIO
     output  wire                         mmio_valid,
     output  wire                         mmio_rw,          // 1:W, 0:R
-    output  wire [ADDR_WIDTH-1:0]        mmio_addr,        // word address
+    output  wire [ADDR_WIDTH-1:0]        mmio_addr,        // byte address
     input   wire [CPU_DATA_WIDTH-1:0]    mmio_rdata,
     input wire                           mmio_ready,
     output wire  [CPU_DATA_WIDTH-1:0]    mmio_wdata,
@@ -86,7 +86,7 @@ module PSC_ONE_RV32_core #(
     // -------------------------------
     // 外部：Shared I/D 32bit AXI IF (p_axi_*)
     // -------------------------------
-    // ===== AXI4 Master (16-bit) =====
+    // ===== AXI4 Master (32-bit) =====
     // Write Address
     output wire  [ID_WIDTH-1:0]      p_axi_awid,
     output wire  [ADDR_WIDTH-1:0]    p_axi_awaddr,

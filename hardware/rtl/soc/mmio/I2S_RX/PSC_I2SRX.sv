@@ -6,7 +6,7 @@ module PSC_I2SRX #(
     parameter CLK_FREQ_MHz  = 80,
     parameter FIFO_DEPTH    = 64,             // 64推奨
     parameter [ADDR_WIDTH-1:0] I2S_ADDR_RX = 32'h1000_7000, // BASE+0
-    parameter [ADDR_WIDTH-1:0] I2S_ADDR_ST = 32'h1000_7004  // BASE+1
+    parameter [ADDR_WIDTH-1:0] I2S_ADDR_ST = 32'h1000_7004  // BASE+4
 )(
     input  wire          clock,
     input  wire          reset_n,
@@ -33,7 +33,7 @@ module PSC_I2SRX #(
     assign I2S_LR   = 0;
 
     // ============================================================
-    // FIFO (byte)
+    // FIFO (24-bit audio samples)
     // ============================================================
     localparam integer FIFO_AW = 8;     // max 256
     localparam integer FIFO_CW = FIFO_AW + 1;   

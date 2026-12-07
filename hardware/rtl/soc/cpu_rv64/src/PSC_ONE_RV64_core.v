@@ -15,7 +15,7 @@ module PSC_ONE_RV64_core #(
     parameter PROTECT_MODE         = 0,
     parameter PROTECT_ADDR         = 64'h0001_0000,
 `endif
-    // Exclusive accelerator selection (default: existing NPU).
+    // Exclusive accelerator selection (default: LPU enabled, NPU disabled).
     parameter bit ENABLE_NPU       = 1'b0,
     parameter bit ENABLE_LPU       = 1'b1,
     // Parameter
@@ -70,7 +70,7 @@ module PSC_ONE_RV64_core #(
     // MMIO
     output  wire                         mmio_valid,
     output  wire                         mmio_rw,          // 1:W, 0:R
-    output  wire [ADDR_WIDTH-1:0]        mmio_addr,        // word address
+    output  wire [ADDR_WIDTH-1:0]        mmio_addr,        // byte address
     input   wire [CPU_DATA_WIDTH-1:0]    mmio_rdata,
     input wire                           mmio_ready,
     output wire  [CPU_DATA_WIDTH-1:0]    mmio_wdata,
@@ -539,7 +539,7 @@ module PSC_ONE_RV64_core #(
     wire         data_cache_hit_pulse;
     wire         data_cache_miss_pulse;
 
-    // ---------------- Bridge (AXI Master, 32-bit) ----------------
+    // ---------------- Bridge (AXI Master, DATA_WIDTH bits) ----------------
     PSC_RV64_CacheAXI #(
         .ADDR_WIDTH         (SYS_ADDR_WIDTH),
         .ID_WIDTH           (AXI_ID_WIDTH),

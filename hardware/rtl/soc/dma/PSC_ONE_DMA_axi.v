@@ -19,7 +19,7 @@ module PSC_ONE_DMA_axi #(
     input  wire [31:0]              BASE_ADDR_READ,
     input  wire [31:0]              BASE_ADDR_WRITE,
 
-    // ===== AXI4 Master (16-bit) : DMA Read Write =====
+    // ===== AXI4 Master (DATA_WIDTH-bit) : DMA Read Write =====
     // Write Address
     output reg  [ID_WIDTH-1:0]      dma_axi_awid,
     output reg  [ADDR_WIDTH-1:0]    dma_axi_awaddr,

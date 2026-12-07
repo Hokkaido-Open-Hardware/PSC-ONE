@@ -345,7 +345,7 @@ module PSC_SDCard #(
                         else if (cpu_wdata[1]) begin
                             read_start <= 1'b1;
                         end
-                        // bit2=1 SDカードREAD開始
+                        // bit2=1 でREAD FIFOとWRITE FIFOをクリア
                         else if (cpu_wdata[2]) begin
                             fifo_flush <= 1'b1;
                             read_start <= 1'b0;
@@ -358,8 +358,7 @@ module PSC_SDCard #(
                         else if (cpu_wdata[4]) begin
                             write_start <= 1'b1;
                         end
-                        // bit7= TBD
-                        // bit7=1 でエラークリア(任意)
+                        // bit7=1 でエラー状態をクリア
                         else if (cpu_wdata[7]) begin
                             error <= 1'b0;
                         end

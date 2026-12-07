@@ -4,7 +4,7 @@
 `timescale 1ns / 1ps
 
 module PSC_ONE_LCD #(
-    // MMIO base (word addressed)
+    // MMIO base (byte addressed)
     parameter integer CLK_FREQ               = 80,
     parameter integer DIV_CLK                = 2,
     parameter integer ADDR_WIDTH             = 32,

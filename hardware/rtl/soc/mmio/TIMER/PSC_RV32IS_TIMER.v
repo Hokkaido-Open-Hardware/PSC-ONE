@@ -9,7 +9,7 @@ module PSC_RV32IS_TIMER #(
     parameter integer FRAC         = 1,     
     parameter integer TIMER_BITS   = 16,
 
-    // MMIO base (word addressed)
+    // MMIO base (byte addressed)
     parameter integer ADDR_WIDTH                 = 32,
     parameter [ADDR_WIDTH-1:0] TIMER_WRITE_ADDR  = 32'h1000_2000, // BASE+0 (W)
     parameter [ADDR_WIDTH-1:0] TIMER_READ_ADDR   = 32'h1000_2004, // BASE+4 (R: counter)
