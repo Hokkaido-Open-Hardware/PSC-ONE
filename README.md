@@ -16,6 +16,8 @@
 - **[PSC-OS Specification (Rev.1.0.0)](./docs/specs/PSC_OS_Specs.pdf)**  
   OS architecture, boot process, system calls, ELF loader, FAT32, MicroPython, and TFLite runtime.
 
+- **[PSC-ONE SoC Design Manual（設計マニュアル・日本語）](./docs/textbook/PSC-ONE_SoC_設計マニュアル.pdf)**
+
 [Ogaki Maker 2026 Exhibit Panels](https://github.com/nharu1977/PSC_RV32I/tree/main/PSC-ONE/docs/Ogaki_Maker2026/README.md)
 
 <p>
